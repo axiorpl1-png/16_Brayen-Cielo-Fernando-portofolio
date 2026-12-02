@@ -1,364 +1,850 @@
-<!DOCTYPE html>
-<html lang="id">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Portfolio | Brayen Cielo Fernando - X RPL 1 SMK Krian 1 Sidoarjo</title>
-    
-    <!-- SEO & Open Graph -->
-    <meta name="description" content="Website Portofolio Brayen Cielo Fernando, siswa kelas X RPL 1 SMK Krian 1 Sidoarjo. Menampilkan proyek web development, sertifikat online, dan kontak profesional.">
-    <meta property="og:title" content="Portfolio | Brayen Cielo Fernando">
-    <meta property="og:description" content="Portofolio siswa Rekayasa Perangkat Lunak (X RPL 1) SMK Krian 1 Sidoarjo - Web Development & Programming.">
-    <meta property="og:type" content="website">
-    
-    <!-- Favicon SVG -->
-    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='20' fill='%231677ff'/><text x='50' y='68' font-size='55' font-family='Arial' font-weight='bold' fill='white' text-anchor='middle'>B</text></svg>">
+/* VARIABEL CSS */
+:root {
+    --bg-body: #f8fbff;
+    --bg-surface: #ffffff;
+    --bg-surface-alt: #f1f5f9;
+    --bg-header: rgba(255, 255, 255, 0.95);
+    --text-primary: #172b4d;
+    --text-secondary: #475569;
+    --accent: #1677ff;
+    --accent-hover: #0055cc;
+    --accent-soft: #eff6ff;
+    --border-color: #cbd5e1;
+    --shadow-sm: 0 5px 25px rgba(0, 0, 0, 0.05);
+    --shadow-hover: 0 12px 28px rgba(22, 119, 255, 0.14);
+    --radius-md: 12px;
+    --radius-lg: 20px;
+    --transition: 0.3s ease;
+}
 
-    <link rel="stylesheet" href="style.css">
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
-</head>
-<body>
+body.dark-mode {
+    --bg-body: #0f172a;
+    --bg-surface: #1e293b;
+    --bg-surface-alt: #0f172a;
+    --bg-header: rgba(15, 23, 42, 0.94);
+    --text-primary: #f1f5f9;
+    --text-secondary: #cbd5e1;
+    --accent: #38bdf8;
+    --accent-hover: #0ea5e9;
+    --accent-soft: #0f172a;
+    --border-color: #334155;
+    --shadow-sm: 0 8px 25px rgba(0, 0, 0, 0.35);
+    --shadow-hover: 0 12px 28px rgba(56, 189, 248, 0.15);
+}
 
-<header>
-    <nav class="navbar" aria-label="Navigasi Utama">
-        <a href="#home" class="logo">BRAYEN<span>.</span></a>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Poppins', sans-serif;
+    scroll-behavior: smooth;
+}
 
-        <ul class="nav-links" id="navLinks">
-            <li><a href="#home" data-i18n="nav_home">Beranda</a></li>
-            <li><a href="#about" data-i18n="nav_about">Tentang Saya</a></li>
-            <li><a href="#projects" data-i18n="nav_projects">Proyek</a></li>
-            <li><a href="#certificates" data-i18n="nav_certificates">Sertifikat</a></li>
-            <li><a href="#contact" data-i18n="nav_contact">Kontak</a></li>
-        </ul>
+:focus-visible {
+    outline: 3px solid var(--accent);
+    outline-offset: 3px;
+}
 
-        <div class="nav-actions">
-            <button type="button" class="lang-toggle" id="langToggle" aria-label="Ganti bahasa" title="Ubah Bahasa ID/EN">
-                🌐 EN
-            </button>
-            <button type="button" class="theme-toggle" id="themeToggle" aria-label="Ubah tema terang atau gelap" title="Ubah Tema Terang/Gelap">
-                🌙
-            </button>
-            <button type="button" class="menu" id="menu" aria-label="Buka menu navigasi" aria-expanded="false">☰</button>
-        </div>
-    </nav>
-</header>
+body {
+    background: var(--bg-body);
+    color: var(--text-primary);
+    transition: background-color var(--transition), color var(--transition);
+    overflow-x: hidden;
+}
 
-<main>
-    <!-- 1. BERANDA (HOME) -->
-    <section class="hero" id="home">
-        <div class="hero-content">
-            <p class="welcome" data-i18n="hero_welcome">SELAMAT DATANG DI PORTOFOLIO SAYA</p>
-            <h1><span data-i18n="hero_greeting">Halo, Saya</span> <span>Brayen Cielo</span></h1>
-            <h2><span data-i18n="hero_role_prefix">Siswa RPL</span> <span class="typing">SMK Krian 1 Sidoarjo</span></h2>
+/* NAVBAR */
+header {
+    position: fixed;
+    top: 0;
+    width: 100%;
+    background: var(--bg-header);
+    backdrop-filter: blur(10px);
+    z-index: 1000;
+    box-shadow: 0 2px 15px rgba(0, 0, 0, 0.06);
+    transition: background-color var(--transition);
+}
 
-            <p class="description" data-i18n="hero_desc">
-                Saya adalah seorang pelajar kelas X RPL 1 yang tertarik dengan dunia teknologi,
-                khususnya pemrograman dan pengembangan website yang responsif serta ramah pengguna.
-            </p>
+.navbar {
+    max-width: 1200px;
+    margin: auto;
+    padding: 16px 20px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
 
-            <div class="hero-buttons">
-                <a href="#projects" class="btn" data-i18n="hero_btn_projects">Lihat Proyek</a>
-                <a href="#contact" class="btn-outline" data-i18n="hero_btn_contact">Hubungi Saya</a>
-            </div>
-        </div>
+.logo {
+    font-size: 25px;
+    font-weight: 800;
+    text-decoration: none;
+    color: var(--text-primary);
+}
 
-        <div class="hero-image">
-            <div class="image-box">
-                <img src="photos bryan.jpeg" alt="Foto profil Brayen Cielo Fernando mengenakan seragam sekolah biru">
-            </div>
-        </div>
-    </section>
+.logo span {
+    color: var(--accent);
+}
 
-    <!-- 2. TENTANG SAYA (ABOUT) -->
-    <section class="about section" id="about">
-        <div class="section-title">
-            <p data-i18n="about_sub">PERKENALAN</p>
-            <h2 data-i18n="about_title">Tentang Saya</h2>
-        </div>
+.nav-links {
+    display: flex;
+    gap: 28px;
+    list-style: none;
+}
 
-        <div class="about-content">
-            <div class="about-text">
-                <h3 data-i18n="about_heading">Halo! Saya Brayen Cielo Fernando</h3>
-                <p data-i18n="about_p1">
-                    Saya merupakan siswa kelas X RPL 1 di SMK Krian 1 Sidoarjo yang sedang mendalami
-                    bidang Rekayasa Perangkat Lunak. Saya memiliki ketertarikan dalam merancang antarmuka
-                    dan membangun website menggunakan HTML, CSS, dan JavaScript.
-                </p>
-                <p data-i18n="about_p2">
-                    Saya percaya bahwa konsistensi belajar, disiplin mencoba hal baru, dan kolaborasi
-                    merupakan kunci untuk berkembang di dunia teknologi.
-                </p>
+.nav-links a {
+    text-decoration: none;
+    color: var(--text-primary);
+    font-size: 14px;
+    font-weight: 500;
+    transition: color var(--transition);
+}
 
-                <div class="skills-box">
-                    <h4 data-i18n="skills_title">Keahlian & Teknologi:</h4>
-                    <div class="skills-list">
-                        <span class="skill-tag">HTML5 Semantik</span>
-                        <span class="skill-tag">CSS3 (Flexbox & Grid)</span>
-                        <span class="skill-tag">JavaScript Dasar</span>
-                        <span class="skill-tag">Responsive Web Design</span>
-                        <span class="skill-tag">Git & GitHub</span>
-                        <span class="skill-tag">UI Design (Figma)</span>
-                    </div>
-                </div>
-            </div>
+.nav-links a:hover {
+    color: var(--accent);
+}
 
-            <div class="about-info">
-                <div><strong data-i18n="info_name_label">Nama</strong><span>Brayen Cielo Fernando</span></div>
-                <div><strong data-i18n="info_school_label">Sekolah</strong><span>SMK Krian 1 Sidoarjo</span></div>
-                <div><strong data-i18n="info_class_label">Kelas</strong><span>X RPL 1</span></div>
-                <div><strong data-i18n="info_major_label">Jurusan</strong><span data-i18n="info_major_val">Rekayasa Perangkat Lunak</span></div>
-            </div>
-        </div>
-    </section>
+.nav-actions {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
 
-    <!-- 3. PROYEK (PROJECTS DENGAN FILTER INTERAKTIF) -->
-    <section class="projects section" id="projects">
-        <div class="section-title">
-            <p data-i18n="proj_sub">KARYA SAYA</p>
-            <h2 data-i18n="proj_title">Proyek Saya</h2>
-        </div>
+.menu {
+    display: none;
+    background: transparent;
+    border: none;
+    color: var(--text-primary);
+    font-size: 26px;
+    cursor: pointer;
+    padding: 4px 8px;
+}
 
-        <div class="filter-buttons" role="group" aria-label="Filter kategori proyek">
-            <button type="button" class="filter-btn active" data-filter="all" data-i18n="filter_all">Semua Proyek</button>
-            <button type="button" class="filter-btn" data-filter="web" data-i18n="filter_web">Web Development</button>
-            <button type="button" class="filter-btn" data-filter="design" data-i18n="filter_design">UI / Desain</button>
-            <button type="button" class="filter-btn" data-filter="other" data-i18n="filter_other">Proyek Sekolah</button>
-        </div>
+/* TOMBOL BAHASA */
+.lang-toggle {
+    height: 40px;
+    padding: 0 15px;
+    border-radius: 999px;
+    border: 1px solid var(--border-color);
+    background: var(--bg-surface);
+    color: var(--text-primary);
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    transition: all var(--transition);
+}
 
-        <div class="project-container" id="projectContainer">
-            <article class="project-card" data-category="other">
-                <div class="project-img">
-                    <img src="portfolio-1 - Salin.jpg" alt="Dokumentasi proyek menanam tanaman kangkung dalam wadah pot sederhana">
-                </div>
-                <span class="badge-cat" data-i18n="cat_other">Proyek Sekolah</span>
-                <h3 data-i18n="proj1_title">Tugas Menanam Kangkung</h3>
-                <p data-i18n="proj1_desc">Pada tugas ini, saya melakukan kegiatan menanam tanaman menggunakan pot sederhana yang terbuat dari wadah berlubang. Tanaman ditanam menggunakan media tanah dan dirawat dengan memberikan air secara rutin agar tumbuh dengan baik.</p>
-                <a href="https://www.google.com/search?q=penjelasan+dan+juga+manfaat+dari+tugas+menanam" target="_blank" rel="noopener noreferrer" class="project-link" data-i18n="proj1_link">Pelajari Manfaat →</a>
-            </article>
+.lang-toggle:hover {
+    border-color: var(--accent);
+    color: var(--accent);
+}
 
-            <article class="project-card" data-category="web">
-                <div class="project-icon" aria-hidden="true">💻</div>
-                <span class="badge-cat">Web Development</span>
-                <h3 data-i18n="proj2_title">Landing Page Modern</h3>
-                <p data-i18n="proj2_desc">Halaman website modern dengan tata letak bersih, tipografi rapi, dan struktur HTML semantik yang mudah dibaca.</p>
-                <span class="tech-stack">HTML • CSS</span>
-            </article>
+/* TOMBOL TEMA */
+.theme-toggle {
+    width: 40px;
+    height: 40px;
+    border: 1px solid var(--border-color);
+    border-radius: 50%;
+    background: var(--bg-surface);
+    color: var(--text-primary);
+    font-size: 18px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all var(--transition);
+}
 
-            <article class="project-card" data-category="web">
-                <div class="project-img">
-                    <img src="portofolio 3.jpeg" alt="Tangkapan layar kode HTML, CSS, dan JavaScript untuk pengembangan website portofolio">
-                </div>
-                <span class="badge-cat">Web Development</span>
-                <h3 data-i18n="proj3_title">Web Development Portofolio</h3>
-                <p data-i18n="proj3_desc">Mengembangkan website yang modern, responsif, dan interaktif menggunakan HTML, CSS, dan JavaScript. Berfokus pada penulisan kode yang terstruktur, tampilan yang menarik, serta pengalaman pengguna yang nyaman di berbagai perangkat.</p>
-                <span class="tech-stack">HTML • CSS • JavaScript</span>
-            </article>
+.theme-toggle:hover {
+    transform: rotate(20deg) scale(1.06);
+    border-color: var(--accent);
+}
 
-            <article class="project-card" data-category="design">
-                <div class="project-icon" aria-hidden="true">📱</div>
-                <span class="badge-cat">UI / Responsive</span>
-                <h3 data-i18n="proj4_title">Responsive Website & UI</h3>
-                <p data-i18n="proj4_desc">Perancangan tampilan website yang menyesuaikan ukuran layar dari ponsel 360px hingga layar komputer 1440px.</p>
-                <span class="tech-stack">Figma • Flexbox • CSS Grid</span>
-            </article>
-        </div>
-    </section>
+/* HERO */
+.hero {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    max-width: 1200px;
+    margin: auto;
+    padding: 130px 20px 70px;
+    gap: 40px;
+}
 
-    <!-- 4. SERTIFIKAT DAN PENCAPAIAN -->
-    <section class="certificates section" id="certificates">
-        <div class="section-title">
-            <p data-i18n="cert_sub">PENCAPAIAN & KREDENSIAL</p>
-            <h2 data-i18n="cert_title">Sertifikat & Pencapaian</h2>
-        </div>
+.welcome {
+    color: var(--accent);
+    font-weight: 600;
+    letter-spacing: 2.5px;
+    font-size: 13px;
+}
 
-        <div class="certificate-container">
-            <article class="certificate-card">
-                <div class="cert-img">
-                    <img src="sertifikat html.jpg" alt="Sertifikat kelulusan kursus Introduction to HTML dari Sololearn">
-                </div>
-                <div class="cert-meta">
-                    <span class="cert-issuer">Sololearn</span>
-                    <span class="cert-date">2026</span>
-                </div>
-                <h3>Introduction to HTML</h3>
-                <p data-i18n="cert3_desc">Sertifikat kelulusan kursus pemahaman teori dan praktik dasar HTML dari Sololearn.</p>
-                <a href="https://www.sololearn.com/certificates" target="_blank" rel="noopener noreferrer" class="verify-link" data-i18n="verify_btn">🔗 Verifikasi Kredensial</a>
-            </article>
+.hero h1 {
+    font-size: 44px;
+    margin: 14px 0;
+}
 
-            <article class="certificate-card">
-                <div class="cert-img">
-                    <img src="sertifikat css.jpg" alt="Sertifikat kelulusan kursus Introduction to CSS dari Sololearn">
-                </div>
-                <div class="cert-meta">
-                    <span class="cert-issuer">Sololearn</span>
-                    <span class="cert-date">2026</span>
-                </div>
-                <h3>Introduction to CSS</h3>
-                <p data-i18n="cert4_desc">Sertifikat kelulusan kursus pemahaman teori dan praktik styling CSS dari Sololearn.</p>
-                <a href="https://www.sololearn.com/certificates" target="_blank" rel="noopener noreferrer" class="verify-link" data-i18n="verify_btn">🔗 Verifikasi Kredensial</a>
-            </article>
+.hero h1 span {
+    color: var(--accent);
+}
 
-            <article class="certificate-card">
-                <div class="cert-img">
-                    <img src="sertifikat js.jpg" alt="Sertifikat kelulusan kursus Introduction to JavaScript dari Sololearn">
-                </div>
-                <div class="cert-meta">
-                    <span class="cert-issuer">Sololearn</span>
-                    <span class="cert-date">2026</span>
-                </div>
-                <h3>Introduction to JavaScript</h3>
-                <p data-i18n="cert5_desc">Sertifikat kelulusan kursus pemahaman dasar pemrograman JavaScript dari Sololearn.</p>
-                <a href="https://www.sololearn.com/certificates" target="_blank" rel="noopener noreferrer" class="verify-link" data-i18n="verify_btn">🔗 Verifikasi Kredensial</a>
-            </article>
+.hero h2 {
+    font-size: 22px;
+    margin-bottom: 18px;
+}
 
-            <article class="certificate-card">
-                <div class="cert-img">
-                    <img src="sertifikat 1.jpg" alt="Piagam penghargaan Juara 1 Kejurkab Bola Voli PBVSI Kabupaten Mojokerto">
-                </div>
-                <div class="cert-meta">
-                    <span class="cert-issuer">PBVSI Kab. Mojokerto</span>
-                    <span class="cert-date">Kejurkab</span>
-                </div>
-                <h3 data-i18n="cert1_title">Juara 1 Kejurkab Voli</h3>
-                <p data-i18n="cert1_desc">Piagam penghargaan Juara 1 Putra Kejuaraan Bola Voli antar kabupaten (PBVSI Kabupaten Mojokerto).</p>
-            </article>
+.typing {
+    color: var(--accent);
+}
 
-            <article class="certificate-card">
-                <div class="cert-img">
-                    <img src="sertifikat 2.jpg" alt="Sertifikat Juara 1 lomba voli class meeting SMP Negeri 2 Krian">
-                </div>
-                <div class="cert-meta">
-                    <span class="cert-issuer">SMP Negeri 2 Krian</span>
-                    <span class="cert-date">Class Meeting</span>
-                </div>
-                <h3 data-i18n="cert2_title">Juara 1 Class Meeting</h3>
-                <p data-i18n="cert2_desc">Sertifikat penghargaan Juara 1 lomba voli dalam kegiatan class meeting SMP Negeri 2 Krian.</p>
-            </article>
-        </div>
-    </section>
+.description {
+    color: var(--text-secondary);
+    max-width: 550px;
+    line-height: 1.8;
+}
 
-    <!-- 5. KONTAK -->
-    <section class="contact section" id="contact">
-        <div class="section-title">
-            <p data-i18n="contact_sub">HUBUNGI SAYA</p>
-            <h2 data-i18n="contact_title">Kontak & Kolaborasi</h2>
-        </div>
+.hero-buttons {
+    margin-top: 30px;
+    display: flex;
+    gap: 15px;
+    flex-wrap: wrap;
+}
 
-        <div class="contact-layout">
-            <div class="contact-form-box">
-                <h3 data-i18n="form_title">Kirim Pesan Langsung</h3>
-                <p class="form-subtitle" data-i18n="form_subtitle">Isi formulir di bawah ini untuk diskusi proyek atau pertanyaan.</p>
+.btn, .btn-outline {
+    padding: 13px 25px;
+    border-radius: 8px;
+    text-decoration: none;
+    font-weight: 600;
+    font-size: 14px;
+    transition: all var(--transition);
+    cursor: pointer;
+}
 
-                <form id="contactForm" novalidate>
-                    <div class="form-group">
-                        <label for="senderName" data-i18n="label_name">Nama Lengkap *</label>
-                        <input type="text" id="senderName" name="senderName" placeholder="Masukkan nama kamu" required>
-                        <small class="error-msg" id="nameError"></small>
-                    </div>
+.btn {
+    background: #1677ff;
+    color: #ffffff;
+    border: none;
+}
 
-                    <div class="form-group">
-                        <label for="senderEmail" data-i18n="label_email">Alamat Email *</label>
-                        <input type="email" id="senderEmail" name="senderEmail" placeholder="contoh@email.com" required>
-                        <small class="error-msg" id="emailError"></small>
-                    </div>
+.btn:hover {
+    background: #0055cc;
+    transform: translateY(-3px);
+}
 
-                    <div class="form-group">
-                        <label for="senderMessage" data-i18n="label_message">Pesan *</label>
-                        <textarea id="senderMessage" name="senderMessage" rows="4" placeholder="Tulis pesan kamu minimal 10 karakter..." required></textarea>
-                        <small class="error-msg" id="messageError"></small>
-                    </div>
+.btn-outline {
+    border: 2px solid var(--accent);
+    color: var(--accent);
+    background: transparent;
+}
 
-                    <button type="submit" class="btn submit-btn" data-i18n="btn_submit">Kirim Pesan</button>
-                    <div id="formFeedback" class="form-feedback" role="status" aria-live="polite"></div>
-                </form>
-            </div>
+.btn-outline:hover {
+    background: #1677ff;
+    border-color: #1677ff;
+    color: #ffffff;
+}
 
-            <div class="contact-wrapper">
-                <div class="contact-header">
-                    <h3 data-i18n="contact_heading">Mari Terhubung!</h3>
-                    <p data-i18n="contact_desc">
-                        Terhubung dengan saya melalui profil profesional LinkedIn, repositori GitHub, atau media sosial di bawah ini.
-                    </p>
-                </div>
+.hero-image {
+    width: 340px;
+    height: 390px;
+    background: var(--bg-surface);
+    border: 1px solid var(--border-color);
+    border-radius: 30px;
+    padding: 12px;
+    transform: rotate(3deg);
+    box-shadow: var(--shadow-sm);
+}
 
-                <div class="contact-grid">
-                    <!-- LinkedIn -->
-                    <a href="https://www.linkedin.com/" target="_blank" rel="noopener noreferrer" class="contact-card">
-                        <div class="contact-icon linkedin" aria-hidden="true">
-                            <svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor">
-                                <path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z"/>
-                            </svg>
-                        </div>
-                        <div class="contact-info">
-                            <h4>LinkedIn</h4>
-                            <span>Brayen Cielo Fernando</span>
-                            <small data-i18n="card_linkedin_desc">Profil profesional & sertifikasi</small>
-                        </div>
-                        <span class="arrow" aria-hidden="true">↗</span>
-                    </a>
+.image-box {
+    width: 100%;
+    height: 100%;
+    border-radius: 22px;
+    overflow: hidden;
+}
 
-                    <!-- GitHub -->
-                    <a href="https://github.com/axiorpl1-png" target="_blank" rel="noopener noreferrer" class="contact-card">
-                        <div class="contact-icon github" aria-hidden="true">
-                            <svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor">
-                                <path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z"/>
-                            </svg>
-                        </div>
-                        <div class="contact-info">
-                            <h4>GitHub</h4>
-                            <span>@axiorpl1-png</span>
-                            <small data-i18n="card_github_desc">Lihat kode & repositori proyek</small>
-                        </div>
-                        <span class="arrow" aria-hidden="true">↗</span>
-                    </a>
+.image-box img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
 
-                    <!-- TikTok -->
-                    <a href="https://www.tiktok.com/@bryannmnzz?_r=1&_t=ZS-9BsqYhQtecg" target="_blank" rel="noopener noreferrer" class="contact-card">
-                        <div class="contact-icon tiktok" aria-hidden="true">
-                            <svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor">
-                                <path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-5.2 1.74 2.89 2.89 0 0 1 2.31-4.64 2.93 2.93 0 0 1 .88.13V9.4a6.84 6.84 0 0 0-1-.05A6.33 6.33 0 0 0 5 20.1a6.34 6.34 0 0 0 10.86-4.43v-7a8.16 8.16 0 0 0 4.77 1.52v-3.4a4.85 4.85 0 0 1-1-.1z"/>
-                            </svg>
-                        </div>
-                        <div class="contact-info">
-                            <h4>TikTok</h4>
-                            <span>@bryannmnzz</span>
-                            <small data-i18n="card_tiktok_desc">Tonton video & aktivitas harian</small>
-                        </div>
-                        <span class="arrow" aria-hidden="true">↗</span>
-                    </a>
+/* GENERAL SECTION */
+.section {
+    padding: 95px 20px;
+    max-width: 1200px;
+    margin: auto;
+}
 
-                    <!-- Email -->
-                    <a href="mailto:brayencielo@gmail.com" class="contact-card">
-                        <div class="contact-icon email" aria-hidden="true">
-                            <svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor">
-                                <path d="M20 4H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z"/>
-                            </svg>
-                        </div>
-                        <div class="contact-info">
-                            <h4>Email</h4>
-                            <span id="emailText">brayencielo@gmail.com</span>
-                            <small data-i18n="card_email_desc">Kirim pesan langsung via email</small>
-                        </div>
-                        <span class="arrow" aria-hidden="true">↗</span>
-                    </a>
-                </div>
+.section-title {
+    text-align: center;
+    margin-bottom: 50px;
+}
 
-                <div class="copy-email-bar">
-                    <span data-i18n="copy_label">Atau salin alamat email saya:</span>
-                    <button type="button" id="copyEmailBtn" class="copy-btn" data-i18n="copy_btn">
-                        📋 Salin Email
-                    </button>
-                </div>
-            </div>
-        </div>
-    </section>
-</main>
+.section-title p {
+    color: var(--accent);
+    font-size: 13px;
+    font-weight: 600;
+    letter-spacing: 3px;
+}
 
-<footer>
-    <p>© 2026 Brayen Cielo Fernando • X RPL 1 SMK Krian 1 Sidoarjo. All Rights Reserved.</p>
-</footer>
+.section-title h2 {
+    font-size: 34px;
+    margin-top: 8px;
+}
 
-<script src="script.js"></script>
-</body>
-</html>
+/* ABOUT */
+.about-content {
+    display: grid;
+    grid-template-columns: 1.5fr 1fr;
+    gap: 45px;
+    align-items: start;
+}
+
+.about-text h3 {
+    font-size: 24px;
+    margin-bottom: 18px;
+}
+
+.about-text p {
+    color: var(--text-secondary);
+    line-height: 1.85;
+    margin-bottom: 15px;
+}
+
+.skills-box {
+    margin-top: 25px;
+}
+
+.skills-box h4 {
+    font-size: 15px;
+    margin-bottom: 12px;
+    color: var(--text-primary);
+}
+
+.skills-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+.skill-tag {
+    background: var(--accent-soft);
+    color: var(--accent);
+    border: 1px solid var(--border-color);
+    padding: 6px 14px;
+    border-radius: 999px;
+    font-size: 13px;
+    font-weight: 500;
+}
+
+.about-info {
+    background: var(--bg-surface);
+    border: 1px solid var(--border-color);
+    padding: 30px;
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-sm);
+}
+
+.about-info div {
+    display: flex;
+    flex-direction: column;
+    margin-bottom: 18px;
+    gap: 4px;
+}
+
+.about-info div:last-child {
+    margin-bottom: 0;
+}
+
+.about-info strong {
+    color: var(--accent);
+    font-size: 14px;
+}
+
+.about-info span {
+    color: var(--text-secondary);
+}
+
+/* FILTER & PROJECTS */
+.filter-buttons {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-bottom: 35px;
+}
+
+.filter-btn {
+    padding: 9px 20px;
+    border-radius: 999px;
+    border: 1px solid var(--border-color);
+    background: var(--bg-surface);
+    color: var(--text-primary);
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all var(--transition);
+}
+
+.filter-btn:hover,
+.filter-btn.active {
+    background: #1677ff;
+    border-color: #1677ff;
+    color: #ffffff;
+}
+
+.project-container {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 25px;
+}
+
+.project-card {
+    background: var(--bg-surface);
+    border: 1px solid var(--border-color);
+    padding: 32px;
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-sm);
+    transition: transform var(--transition), box-shadow var(--transition);
+}
+
+.project-card.hidden {
+    display: none;
+}
+
+.project-card:hover {
+    transform: translateY(-6px);
+    box-shadow: var(--shadow-hover);
+}
+
+.project-img {
+    width: 100%;
+    height: 210px;
+    border-radius: var(--radius-md);
+    overflow: hidden;
+    margin-bottom: 18px;
+}
+
+.project-img img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.project-icon {
+    font-size: 40px;
+    margin-bottom: 16px;
+}
+
+.badge-cat {
+    display: inline-block;
+    font-size: 11px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    background: var(--accent-soft);
+    color: var(--accent);
+    padding: 4px 10px;
+    border-radius: 6px;
+    margin-bottom: 10px;
+}
+
+.project-card h3 {
+    margin-bottom: 10px;
+    font-size: 20px;
+}
+
+.project-card p {
+    color: var(--text-secondary);
+    line-height: 1.7;
+    margin-bottom: 18px;
+    font-size: 14px;
+}
+
+.tech-stack,
+.project-link {
+    color: var(--accent);
+    font-size: 13px;
+    font-weight: 600;
+    text-decoration: none;
+}
+
+.project-link:hover {
+    text-decoration: underline;
+}
+
+/* CERTIFICATES */
+.certificate-container {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 25px;
+}
+
+.certificate-card {
+    background: var(--bg-surface);
+    border: 1px solid var(--border-color);
+    padding: 24px 20px;
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-sm);
+    display: flex;
+    flex-direction: column;
+    transition: transform var(--transition), box-shadow var(--transition);
+}
+
+.certificate-card:hover {
+    transform: translateY(-6px);
+    box-shadow: var(--shadow-hover);
+}
+
+.cert-img {
+    width: 100%;
+    height: 180px;
+    border-radius: var(--radius-md);
+    overflow: hidden;
+    margin-bottom: 15px;
+}
+
+.cert-img img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.cert-meta {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 8px;
+    font-size: 12px;
+}
+
+.cert-issuer {
+    font-weight: 600;
+    color: var(--accent);
+}
+
+.cert-date {
+    color: var(--text-secondary);
+    background: var(--bg-surface-alt);
+    padding: 2px 8px;
+    border-radius: 6px;
+}
+
+.certificate-card h3 {
+    font-size: 18px;
+    margin-bottom: 8px;
+}
+
+.certificate-card p {
+    color: var(--text-secondary);
+    font-size: 14px;
+    line-height: 1.6;
+    flex-grow: 1;
+}
+
+.verify-link {
+    display: inline-block;
+    margin-top: 15px;
+    padding: 8px 14px;
+    background: var(--accent-soft);
+    color: var(--accent);
+    border: 1px solid var(--border-color);
+    border-radius: 8px;
+    font-size: 13px;
+    font-weight: 600;
+    text-decoration: none;
+    text-align: center;
+    transition: all var(--transition);
+}
+
+.verify-link:hover {
+    background: #1677ff;
+    color: #ffffff;
+    border-color: #1677ff;
+}
+
+/* CONTACT LAYOUT */
+.contact-layout {
+    display: grid;
+    grid-template-columns: 1fr 1.1fr;
+    gap: 30px;
+    align-items: start;
+}
+
+.contact-form-box,
+.contact-wrapper {
+    background: var(--bg-surface);
+    border: 1px solid var(--border-color);
+    padding: 35px 30px;
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-sm);
+}
+
+.contact-form-box h3,
+.contact-header h3 {
+    font-size: 22px;
+    margin-bottom: 10px;
+}
+
+.form-subtitle,
+.contact-header p {
+    color: var(--text-secondary);
+    font-size: 14px;
+    line-height: 1.6;
+    margin-bottom: 22px;
+}
+
+.form-group {
+    margin-bottom: 16px;
+}
+
+.form-group label {
+    display: block;
+    font-size: 13px;
+    font-weight: 600;
+    margin-bottom: 6px;
+}
+
+.form-group input,
+.form-group textarea {
+    width: 100%;
+    padding: 12px 14px;
+    border-radius: 10px;
+    border: 1px solid var(--border-color);
+    background: var(--bg-surface-alt);
+    color: var(--text-primary);
+    font-size: 14px;
+    transition: border-color var(--transition);
+}
+
+.form-group input:focus,
+.form-group textarea:focus {
+    border-color: var(--accent);
+}
+
+.form-group input.invalid,
+.form-group textarea.invalid {
+    border-color: #ef4444;
+}
+
+.error-msg {
+    display: block;
+    color: #ef4444;
+    font-size: 12px;
+    margin-top: 4px;
+    min-height: 16px;
+}
+
+.submit-btn {
+    width: 100%;
+    margin-top: 6px;
+}
+
+.form-feedback {
+    margin-top: 14px;
+    font-size: 13px;
+    font-weight: 500;
+    padding: 10px 14px;
+    border-radius: 8px;
+    display: none;
+}
+
+.form-feedback.success {
+    display: block;
+    background: rgba(16, 185, 129, 0.15);
+    color: #10b981;
+    border: 1px solid #10b981;
+}
+
+.contact-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 14px;
+}
+
+.contact-card {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    background: var(--bg-surface-alt);
+    border: 1px solid var(--border-color);
+    padding: 16px 18px;
+    border-radius: 14px;
+    text-decoration: none;
+    color: var(--text-primary);
+    position: relative;
+    transition: all var(--transition);
+}
+
+.contact-card:hover {
+    transform: translateY(-3px);
+    border-color: var(--accent);
+    box-shadow: var(--shadow-hover);
+}
+
+.contact-icon {
+    width: 44px;
+    height: 44px;
+    flex-shrink: 0;
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #ffffff;
+}
+
+.contact-icon.linkedin { background: #0a66c2; }
+.contact-icon.github { background: #24292e; }
+.contact-icon.tiktok {
+    background: #000000;
+    box-shadow: -2px -2px 0 #25f4ee, 2px 2px 0 #fe2c55;
+}
+.contact-icon.email { background: #1677ff; }
+
+.contact-info h4 {
+    font-size: 16px;
+    font-weight: 600;
+}
+
+.contact-info span {
+    display: block;
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--accent);
+}
+
+.contact-info small {
+    display: block;
+    font-size: 12px;
+    color: var(--text-secondary);
+}
+
+.contact-card .arrow {
+    position: absolute;
+    top: 16px;
+    right: 16px;
+    font-size: 16px;
+    color: var(--text-secondary);
+}
+
+.copy-email-bar {
+    margin-top: 22px;
+    padding-top: 18px;
+    border-top: 1px solid var(--border-color);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    flex-wrap: wrap;
+}
+
+.copy-email-bar span {
+    font-size: 13px;
+    color: var(--text-secondary);
+}
+
+.copy-btn {
+    background: var(--accent-soft);
+    color: var(--accent);
+    border: 1px solid var(--border-color);
+    padding: 8px 16px;
+    border-radius: 8px;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all var(--transition);
+}
+
+.copy-btn:hover {
+    background: #1677ff;
+    color: #ffffff;
+    border-color: #1677ff;
+}
+
+.copy-btn.copied {
+    background: #10b981;
+    border-color: #10b981;
+    color: #ffffff;
+}
+
+/* FOOTER */
+footer {
+    background: #10284b;
+    color: #ffffff;
+    text-align: center;
+    padding: 25px 20px;
+    font-size: 14px;
+}
+
+body.dark-mode footer {
+    background: #020617;
+    color: #94a3b8;
+}
+
+/* PREFERS-REDUCED-MOTION */
+@media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+    }
+    .hero-image {
+        transform: none;
+    }
+}
+
+/* RESPONSIVE */
+@media (max-width: 900px) {
+    .contact-layout {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 768px) {
+    .menu {
+        display: block;
+    }
+
+    .nav-links {
+        display: none;
+        position: absolute;
+        top: 72px;
+        right: 20px;
+        background: var(--bg-surface);
+        border: 1px solid var(--border-color);
+        flex-direction: column;
+        padding: 22px;
+        gap: 18px;
+        border-radius: 12px;
+        box-shadow: var(--shadow-sm);
+    }
+
+    .nav-links.active {
+        display: flex;
+    }
+
+    .hero {
+        flex-direction: column-reverse;
+        text-align: center;
+        padding-top: 115px;
+    }
+
+    .hero h1 { font-size: 32px; }
+    .hero h2 { font-size: 18px; }
+    .hero-buttons { justify-content: center; }
+
+    .hero-image {
+        width: 260px;
+        height: 300px;
+    }
+
+    .about-content,
+    .project-container,
+    .certificate-container {
+        grid-template-columns: 1fr;
+    }
+
+    .section-title h2 { font-size: 28px; }
+}
