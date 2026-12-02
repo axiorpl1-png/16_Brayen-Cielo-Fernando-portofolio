@@ -3,6 +3,7 @@ const translations = {
     id: {
         nav_home: "Beranda",
         nav_about: "Tentang Saya",
+        nav_cv: "CV",
         nav_projects: "Proyek",
         nav_certificates: "Sertifikat",
         nav_contact: "Kontak",
@@ -11,7 +12,8 @@ const translations = {
         hero_role_prefix: "Siswa RPL",
         hero_desc: "Saya adalah seorang pelajar kelas X RPL 1 yang tertarik dengan dunia teknologi, khususnya pemrograman dan pengembangan website yang responsif serta ramah pengguna.",
         hero_btn_projects: "Lihat Proyek",
-        hero_btn_contact: "Hubungi Saya",
+        hero_btn_cv: "Lihat CV",
+        hero_btn_download_cv: "⬇ Download CV",
         about_sub: "PERKENALAN",
         about_title: "Tentang Saya",
         about_heading: "Halo! Saya Brayen Cielo Fernando",
@@ -23,6 +25,23 @@ const translations = {
         info_class_label: "Kelas",
         info_major_label: "Jurusan",
         info_major_val: "Rekayasa Perangkat Lunak",
+        cv_sub: "CURRICULUM VITAE",
+        cv_title: "Daftar Riwayat Hidup",
+        cv_role: "Siswa Rekayasa Perangkat Lunak (X RPL 1) • SMK Krian 1 Sidoarjo",
+        cv_download_btn: "⬇ Download CV (PDF)",
+        cv_print_btn: "🖨️ Cetak / Simpan PDF",
+        cv_edu_title: "🎓 Pendidikan",
+        cv_edu1_period: "2026 – Sekarang • Jurusan Rekayasa Perangkat Lunak (X RPL 1)",
+        cv_edu1_desc: "Mempelajari dasar pemrograman web (HTML, CSS, JavaScript), algoritma, dan pengembangan perangkat lunak.",
+        cv_edu2_period: "Lulus • Sidoarjo, Jawa Timur",
+        cv_skill_title: "💻 Keahlian Teknis",
+        cv_exp_title: "🚀 Proyek & Pengalaman",
+        cv_proj1_title: "Website Portofolio Lanjutan",
+        cv_proj1_desc: "Membangun website portofolio responsif dengan fitur mode gelap/terang, filter proyek, validasi formulir, dan dukungan dwibahasa (ID/EN).",
+        cv_proj2_title: "Landing Page & UI Responsif",
+        cv_proj2_desc: "Merancang tata letak antarmuka modern yang optimal pada perangkat mobile (360px) hingga desktop (1440px).",
+        cv_cert_title: "🏆 Sertifikasi & Prestasi",
+        cv_ach_1: "Olahraga: Juara 1 Kejurkab Bola Voli Putra (PBVSI Kabupaten Mojokerto)",
         proj_sub: "KARYA SAYA",
         proj_title: "Proyek Saya",
         filter_all: "Semua Proyek",
@@ -71,6 +90,7 @@ const translations = {
     en: {
         nav_home: "Home",
         nav_about: "About Me",
+        nav_cv: "CV",
         nav_projects: "Projects",
         nav_certificates: "Certificates",
         nav_contact: "Contact",
@@ -79,7 +99,8 @@ const translations = {
         hero_role_prefix: "Software Eng. Student at",
         hero_desc: "I am a 10th-grade Software Engineering student passionate about technology, especially programming and building responsive, user-friendly websites.",
         hero_btn_projects: "View Projects",
-        hero_btn_contact: "Contact Me",
+        hero_btn_cv: "View CV",
+        hero_btn_download_cv: "⬇ Download CV",
         about_sub: "INTRODUCTION",
         about_title: "About Me",
         about_heading: "Hi! I'm Brayen Cielo Fernando",
@@ -91,6 +112,23 @@ const translations = {
         info_class_label: "Class",
         info_major_label: "Major",
         info_major_val: "Software Engineering",
+        cv_sub: "CURRICULUM VITAE",
+        cv_title: "Resume / CV",
+        cv_role: "Software Engineering Student (X RPL 1) • SMK Krian 1 Sidoarjo",
+        cv_download_btn: "⬇ Download CV (PDF)",
+        cv_print_btn: "🖨️ Print / Save PDF",
+        cv_edu_title: "🎓 Education",
+        cv_edu1_period: "2026 – Present • Software Engineering Major (X RPL 1)",
+        cv_edu1_desc: "Studying web programming fundamentals (HTML, CSS, JavaScript), algorithms, and software development.",
+        cv_edu2_period: "Graduated • Sidoarjo, East Java",
+        cv_skill_title: "💻 Technical Skills",
+        cv_exp_title: "🚀 Projects & Experience",
+        cv_proj1_title: "Advanced Portfolio Website",
+        cv_proj1_desc: "Built a responsive portfolio website with dark/light mode, project filtering, form validation, and bilingual support (ID/EN).",
+        cv_proj2_title: "Responsive Landing Page & UI",
+        cv_proj2_desc: "Designed modern interface layouts optimized for mobile devices (360px) up to desktop monitors (1440px).",
+        cv_cert_title: "🏆 Certifications & Achievements",
+        cv_ach_1: "Sports: 1st Place Men's District Volleyball Championship (PBVSI Mojokerto Regency)",
         proj_sub: "MY WORK",
         proj_title: "My Projects",
         filter_all: "All Projects",
@@ -211,7 +249,15 @@ if (themeToggle) {
     });
 }
 
-// 4. FILTER KATEGORI PROYEK
+// 4. CETAK / SIMPAN PDF CV
+const printCvBtn = document.getElementById("printCvBtn");
+if (printCvBtn) {
+    printCvBtn.addEventListener("click", () => {
+        window.print();
+    });
+}
+
+// 5. FILTER KATEGORI PROYEK
 const filterButtons = document.querySelectorAll(".filter-btn");
 const projectCards = document.querySelectorAll(".project-card");
 
@@ -231,7 +277,7 @@ filterButtons.forEach(btn => {
     });
 });
 
-// 5. VALIDASI FORMULIR KONTAK SISI KLIEN
+// 6. VALIDASI FORMULIR KONTAK SISI KLIEN
 const contactForm = document.getElementById("contactForm");
 const senderName = document.getElementById("senderName");
 const senderEmail = document.getElementById("senderEmail");
@@ -285,7 +331,7 @@ if (contactForm) {
     });
 }
 
-// 6. SALIN EMAIL KE CLIPBOARD
+// 7. SALIN EMAIL KE CLIPBOARD
 const copyEmailBtn = document.getElementById("copyEmailBtn");
 const emailText = document.getElementById("emailText");
 
