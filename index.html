@@ -6,7 +6,7 @@
     <title>Portfolio | Brayen Cielo Fernando - X RPL 1 SMK Krian 1 Sidoarjo</title>
     
     <!-- SEO & Open Graph -->
-    <meta name="description" content="Website Portofolio Brayen Cielo Fernando, siswa kelas X RPL 1 SMK Krian 1 Sidoarjo. Menampilkan proyek web development, sertifikat online, dan kontak profesional.">
+    <meta name="description" content="Website Portofolio Brayen Cielo Fernando, siswa kelas X RPL 1 SMK Krian 1 Sidoarjo. Menampilkan proyek web development, CV, sertifikat online, dan kontak profesional.">
     <meta property="og:title" content="Portfolio | Brayen Cielo Fernando">
     <meta property="og:description" content="Portofolio siswa Rekayasa Perangkat Lunak (X RPL 1) SMK Krian 1 Sidoarjo - Web Development & Programming.">
     <meta property="og:type" content="website">
@@ -27,6 +27,7 @@
         <ul class="nav-links" id="navLinks">
             <li><a href="#home" data-i18n="nav_home">Beranda</a></li>
             <li><a href="#about" data-i18n="nav_about">Tentang Saya</a></li>
+            <li><a href="#cv" data-i18n="nav_cv">CV</a></li>
             <li><a href="#projects" data-i18n="nav_projects">Proyek</a></li>
             <li><a href="#certificates" data-i18n="nav_certificates">Sertifikat</a></li>
             <li><a href="#contact" data-i18n="nav_contact">Kontak</a></li>
@@ -49,7 +50,7 @@
     <section class="hero" id="home">
         <div class="hero-content">
             <p class="welcome" data-i18n="hero_welcome">SELAMAT DATANG DI PORTOFOLIO SAYA</p>
-            <h1><span data-i18n="hero_greeting">Halo, Saya</span> <span>Brayen Cielo Fernando</span></h1>
+            <h1><span data-i18n="hero_greeting">Halo, Saya</span> <span>Brayen Cielo</span></h1>
             <h2><span data-i18n="hero_role_prefix">Siswa RPL</span> <span class="typing">SMK Krian 1 Sidoarjo</span></h2>
 
             <p class="description" data-i18n="hero_desc">
@@ -59,7 +60,8 @@
 
             <div class="hero-buttons">
                 <a href="#projects" class="btn" data-i18n="hero_btn_projects">Lihat Proyek</a>
-                <a href="#contact" class="btn-outline" data-i18n="hero_btn_contact">Hubungi Saya</a>
+                <a href="#cv" class="btn-outline" data-i18n="hero_btn_cv">Lihat CV</a>
+                <a href="CV_Brayen_Cielo_Fernando.pdf" download="CV_Brayen_Cielo_Fernando.pdf" class="btn-outline btn-download" data-i18n="hero_btn_download_cv">⬇ Download CV</a>
             </div>
         </div>
 
@@ -112,7 +114,89 @@
         </div>
     </section>
 
-    <!-- 3. PROYEK (PROJECTS DENGAN FILTER INTERAKTIF) -->
+    <!-- 3. CURRICULUM VITAE (CV DI HALAMAN YANG SAMA) -->
+    <section class="cv-section section" id="cv">
+        <div class="section-title">
+            <p data-i18n="cv_sub">CURRICULUM VITAE</p>
+            <h2 data-i18n="cv_title">Daftar Riwayat Hidup</h2>
+        </div>
+
+        <div class="cv-container">
+            <div class="cv-header">
+                <div class="cv-identity">
+                    <h3>Brayen Cielo Fernando</h3>
+                    <p class="cv-role" data-i18n="cv_role">Siswa Rekayasa Perangkat Lunak (X RPL 1) • SMK Krian 1 Sidoarjo</p>
+                    <p class="cv-links">
+                        <span>📧 axio.rpl1@gmail.com</span> • 
+                        <a href="https://github.com/axiorpl1-png" target="_blank" rel="noopener noreferrer">github.com/axiorpl1-png</a>
+                    </p>
+                </div>
+
+                <div class="cv-actions">
+                    <a href="CV_Brayen_Cielo_Fernando.pdf" download="CV_Brayen_Cielo_Fernando.pdf" class="btn" data-i18n="cv_download_btn">
+                        ⬇ Download CV (PDF)
+                    </a>
+                    <button type="button" id="printCvBtn" class="btn-outline" data-i18n="cv_print_btn">
+                        🖨️ Cetak / Simpan PDF
+                    </button>
+                </div>
+            </div>
+
+            <div class="cv-grid">
+                <!-- Kolom Kiri CV -->
+                <div class="cv-col">
+                    <div class="cv-block">
+                        <h4 data-i18n="cv_edu_title">🎓 Pendidikan</h4>
+                        <div class="cv-item">
+                            <h5>SMK Krian 1 Sidoarjo</h5>
+                            <span class="cv-period" data-i18n="cv_edu1_period">2026 – Sekarang • Jurusan Rekayasa Perangkat Lunak (X RPL 1)</span>
+                            <p data-i18n="cv_edu1_desc">Mempelajari dasar pemrograman web (HTML, CSS, JavaScript), algoritma, dan pengembangan perangkat lunak.</p>
+                        </div>
+                        <div class="cv-item">
+                            <h5>SMP Negeri 2 Krian</h5>
+                            <span class="cv-period" data-i18n="cv_edu2_period">Lulus • Sidoarjo, Jawa Timur</span>
+                        </div>
+                    </div>
+
+                    <div class="cv-block">
+                        <h4 data-i18n="cv_skill_title">💻 Keahlian Teknis</h4>
+                        <ul class="cv-list">
+                            <li><strong>Front-End Web:</strong> HTML5 Semantik, CSS3 (Flexbox, Grid, Responsive Layout), JavaScript DOM</li>
+                            <li><strong>Tools & Version Control:</strong> Git, GitHub, GitHub Pages, Visual Studio Code, Figma</li>
+                            <li><strong>Soft Skills:</strong> Kerja Sama Tim, Disiplin, Manajemen Waktu</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Kolom Kanan CV -->
+                <div class="cv-col">
+                    <div class="cv-block">
+                        <h4 data-i18n="cv_exp_title">🚀 Proyek & Pengalaman</h4>
+                        <div class="cv-item">
+                            <h5 data-i18n="cv_proj1_title">Website Portofolio Lanjutan</h5>
+                            <span class="cv-period">HTML • CSS • JavaScript • GitHub Pages</span>
+                            <p data-i18n="cv_proj1_desc">Membangun website portofolio responsif dengan fitur mode gelap/terang, filter proyek, validasi formulir, dan dukungan dwibahasa (ID/EN).</p>
+                        </div>
+                        <div class="cv-item">
+                            <h5 data-i18n="cv_proj2_title">Landing Page & UI Responsif</h5>
+                            <span class="cv-period">Figma • HTML • CSS</span>
+                            <p data-i18n="cv_proj2_desc">Merancang tata letak antarmuka modern yang optimal pada perangkat mobile (360px) hingga desktop (1440px).</p>
+                        </div>
+                    </div>
+
+                    <div class="cv-block">
+                        <h4 data-i18n="cv_cert_title">🏆 Sertifikasi & Prestasi</h4>
+                        <ul class="cv-list">
+                            <li><strong>Sololearn (2026):</strong> Introduction to HTML, Introduction to CSS, Introduction to JavaScript</li>
+                            <li data-i18n="cv_ach_1"><strong>Olahraga:</strong> Juara 1 Kejurkab Bola Voli Putra (PBVSI Kabupaten Mojokerto)</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 4. PROYEK (PROJECTS DENGAN FILTER INTERAKTIF) -->
     <section class="projects section" id="projects">
         <div class="section-title">
             <p data-i18n="proj_sub">KARYA SAYA</p>
@@ -165,7 +249,7 @@
         </div>
     </section>
 
-    <!-- 4. SERTIFIKAT DAN PENCAPAIAN -->
+    <!-- 5. SERTIFIKAT DAN PENCAPAIAN -->
     <section class="certificates section" id="certificates">
         <div class="section-title">
             <p data-i18n="cert_sub">PENCAPAIAN & KREDENSIAL</p>
@@ -238,7 +322,7 @@
         </div>
     </section>
 
-    <!-- 5. KONTAK -->
+    <!-- 6. KONTAK -->
     <section class="contact section" id="contact">
         <div class="section-title">
             <p data-i18n="contact_sub">HUBUNGI SAYA</p>
@@ -313,7 +397,7 @@
                         <span class="arrow" aria-hidden="true">↗</span>
                     </a>
 
-                    <!-- Instagram (Logo Asli Full Gradient) -->
+                    <!-- Instagram -->
                     <a href="https://www.instagram.com/bryannmnzz?fqnt=MThicWw2cjdud2kxcQ%3D%3D&utm_source=qr" target="_blank" rel="noopener noreferrer" class="contact-card">
                         <div class="contact-icon instagram" aria-hidden="true">
                             <svg viewBox="0 0 44 44" width="44" height="44">
