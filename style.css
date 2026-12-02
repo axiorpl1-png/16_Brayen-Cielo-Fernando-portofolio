@@ -696,6 +696,9 @@ header {
 
 .contact-icon.linkedin { background: #0a66c2; }
 .contact-icon.github { background: #24292e; }
+.contact-icon.instagram {
+    background: radial-gradient(circle at 30% 107%, #fdf497 0%, #fdf497 5%, #fd5949 45%, #d6249f 60%, #285AEB 90%);
+}
 .contact-icon.tiktok {
     background: #000000;
     box-shadow: -2px -2px 0 #25f4ee, 2px 2px 0 #fe2c55;
