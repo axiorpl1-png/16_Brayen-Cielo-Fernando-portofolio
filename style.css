@@ -63,13 +63,37 @@ header {
 .nav-actions {
     display: flex;
     align-items: center;
-    gap: 15px;
+    gap: 10px;
 }
 
 .menu {
     display: none;
     font-size: 27px;
     cursor: pointer;
+}
+
+/* TOMBOL BAHASA */
+.lang-toggle {
+    height: 42px;
+    padding: 0 14px;
+    border: 1px solid #e2e8f0;
+    border-radius: 21px;
+    background: #ffffff;
+    color: #172b4d;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 5px;
+    transition: all 0.3s ease;
+}
+
+.lang-toggle:hover {
+    background: #eff6ff;
+    border-color: #1677ff;
+    color: #1677ff;
 }
 
 /* TOMBOL TEMA */
@@ -615,14 +639,18 @@ body.dark-mode .copy-btn:hover {
     color: #0f172a;
 }
 
-body.dark-mode .theme-toggle {
+body.dark-mode .theme-toggle,
+body.dark-mode .lang-toggle {
     background: #1e293b;
     color: #f8fafc;
     border-color: #475569;
 }
 
-body.dark-mode .theme-toggle:hover {
+body.dark-mode .theme-toggle:hover,
+body.dark-mode .lang-toggle:hover {
     background: #334155;
+    border-color: #38bdf8;
+    color: #38bdf8;
 }
 
 body.dark-mode .menu {
