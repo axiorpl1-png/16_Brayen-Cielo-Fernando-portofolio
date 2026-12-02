@@ -70,3 +70,26 @@ themeToggle.addEventListener("click", () => {
     applyTheme(newTheme);
     localStorage.setItem("portfolio-theme", newTheme);
 });
+
+/* =========================
+   SALIN EMAIL KE CLIPBOARD
+========================= */
+const copyEmailBtn = document.getElementById("copyEmailBtn");
+const emailText = document.getElementById("emailText");
+
+if (copyEmailBtn && emailText) {
+    copyEmailBtn.addEventListener("click", () => {
+        const email = emailText.textContent.trim();
+        
+        navigator.clipboard.writeText(email).then(() => {
+            const originalText = copyEmailBtn.innerHTML;
+            copyEmailBtn.innerHTML = "✅ Email Tersalin!";
+            copyEmailBtn.classList.add("copied");
+
+            setTimeout(() => {
+                copyEmailBtn.innerHTML = originalText;
+                copyEmailBtn.classList.remove("copied");
+            }, 2500);
+        });
+    });
+}
