@@ -72,28 +72,42 @@ header {
     cursor: pointer;
 }
 
-/* TOMBOL BAHASA */
+/* TOMBOL BAHASA RAPI & PROPORSIONAL */
 .lang-toggle {
-    height: 42px;
-    padding: 0 14px;
-    border: 1px solid #e2e8f0;
-    border-radius: 21px;
-    background: #ffffff;
-    color: #172b4d;
-    font-size: 13px;
-    font-weight: 600;
+    height: 40px !important;
+    padding: 0 16px !important;
+    border-radius: 999px !important;
+    border: 1px solid #cbd5e1 !important;
+    background: #ffffff !important;
+    color: #172b4d !important;
+    font-family: 'Poppins', sans-serif;
+    font-size: 13px !important;
+    font-weight: 600 !important;
+    letter-spacing: 0.5px;
     cursor: pointer;
-    display: flex;
+    display: inline-flex !important;
     align-items: center;
     justify-content: center;
-    gap: 5px;
-    transition: all 0.3s ease;
+    gap: 6px;
+    transition: all 0.25s ease;
 }
 
 .lang-toggle:hover {
-    background: #eff6ff;
-    border-color: #1677ff;
-    color: #1677ff;
+    border-color: #1677ff !important;
+    color: #1677ff !important;
+    transform: translateY(-1px);
+}
+
+body.dark-mode .lang-toggle {
+    background: #1e293b !important;
+    border-color: #475569 !important;
+    color: #f8fafc !important;
+}
+
+body.dark-mode .lang-toggle:hover {
+    border-color: #38bdf8 !important;
+    color: #38bdf8 !important;
+    background: #0f172a !important;
 }
 
 /* TOMBOL TEMA */
