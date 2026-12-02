@@ -1,4 +1,4 @@
-// 1. INISIALISASI BAHASA (Ditaruh paling atas agar terbaca semua fungsi)
+// 1. KAMUS & PENGUBAH BAHASA (ID / EN)
 const translations = {
     id: {
         nav_home: "Beranda",
@@ -183,7 +183,7 @@ if (menu && navLinks) {
     });
 }
 
-// 3. MODE TERANG / GELAP (TERSIMPAN DI LOCALSTORAGE)
+// 3. MODE TERANG / GELAP
 const themeToggle = document.getElementById("themeToggle");
 const savedTheme = localStorage.getItem("portfolio-theme");
 const prefersDark = window.matchMedia("(prefers-color-scheme: dark)").matches;
