@@ -369,46 +369,157 @@ header {
 }
 
 /* CONTACT */
-.contact-box {
-    max-width: 650px;
+.contact-wrapper {
+    max-width: 850px;
     margin: auto;
     background: white;
-    text-align: center;
-    padding: 50px 30px;
-    border-radius: 20px;
-    box-shadow: 0 5px 30px rgba(0, 0, 0, 0.05);
+    padding: 45px 35px;
+    border-radius: 24px;
+    box-shadow: 0 10px 35px rgba(0, 0, 0, 0.05);
     transition: background-color 0.4s ease, box-shadow 0.4s ease;
 }
 
-.contact-box h3 {
-    font-size: 25px;
-    margin-bottom: 15px;
+.contact-header {
+    text-align: center;
+    max-width: 550px;
+    margin: 0 auto 35px;
 }
 
-.contact-box p {
+.contact-header h3 {
+    font-size: 26px;
+    margin-bottom: 12px;
+}
+
+.contact-header p {
     color: #64748b;
     line-height: 1.7;
+    font-size: 15px;
 }
 
-.social-links {
+.contact-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 18px;
+}
+
+.contact-card {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    background: #f8fbff;
+    border: 1px solid #e2e8f0;
+    padding: 22px 20px;
+    border-radius: 16px;
+    text-decoration: none;
+    color: #172b4d;
+    position: relative;
+    transition: all 0.3s ease;
+}
+
+.contact-card:hover {
+    transform: translateY(-6px);
+    border-color: #1677ff;
+    background: #ffffff;
+    box-shadow: 0 12px 25px rgba(22, 119, 255, 0.12);
+}
+
+.contact-icon {
+    width: 46px;
+    height: 46px;
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 16px;
+    color: white;
+}
+
+.contact-icon.github {
+    background: #24292e;
+}
+
+.contact-icon.instagram {
+    background: linear-gradient(45deg, #f09433 0%, #e6683c 25%, #dc2743 50%, #cc2366 75%, #bc1888 100%);
+}
+
+.contact-icon.email {
+    background: #1677ff;
+}
+
+.contact-info h4 {
+    font-size: 17px;
+    font-weight: 600;
+    margin-bottom: 4px;
+}
+
+.contact-info span {
+    display: block;
+    font-size: 13px;
+    font-weight: 500;
+    color: #1677ff;
+    margin-bottom: 6px;
+    word-break: break-all;
+}
+
+.contact-info small {
+    display: block;
+    font-size: 12px;
+    color: #64748b;
+    line-height: 1.4;
+}
+
+.contact-card .arrow {
+    position: absolute;
+    top: 20px;
+    right: 20px;
+    font-size: 18px;
+    color: #94a3b8;
+    transition: transform 0.3s ease, color 0.3s ease;
+}
+
+.contact-card:hover .arrow {
+    color: #1677ff;
+    transform: translate(3px, -3px);
+}
+
+/* BAR SALIN EMAIL */
+.copy-email-bar {
+    margin-top: 30px;
+    padding-top: 25px;
+    border-top: 1px solid #e2e8f0;
     display: flex;
     justify-content: center;
+    align-items: center;
     gap: 15px;
-    margin-top: 30px;
     flex-wrap: wrap;
 }
 
-.social-links a {
-    background: #1677ff;
-    color: white;
-    padding: 12px 20px;
-    border-radius: 8px;
-    text-decoration: none;
-    transition: 0.3s;
+.copy-email-bar span {
+    font-size: 14px;
+    color: #64748b;
 }
 
-.social-links a:hover {
-    background: #0055cc;
+.copy-btn {
+    background: #eff6ff;
+    color: #1677ff;
+    border: 1px solid #bfdbfe;
+    padding: 9px 18px;
+    border-radius: 8px;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.25s ease;
+}
+
+.copy-btn:hover {
+    background: #1677ff;
+    color: white;
+}
+
+.copy-btn.copied {
+    background: #10b981;
+    border-color: #10b981;
+    color: white;
 }
 
 /* FOOTER */
@@ -463,7 +574,9 @@ body.dark-mode .about-text p,
 body.dark-mode .about-info span,
 body.dark-mode .project-card p,
 body.dark-mode .certificate-card p,
-body.dark-mode .contact-box p {
+body.dark-mode .contact-header p,
+body.dark-mode .contact-info small,
+body.dark-mode .copy-email-bar span {
     color: #94a3b8;
 }
 
@@ -473,11 +586,42 @@ body.dark-mode .hero-image {
 
 body.dark-mode .project-card,
 body.dark-mode .certificate-card,
-body.dark-mode .contact-box,
+body.dark-mode .contact-wrapper,
 body.dark-mode .about-info {
     background: #1e293b;
     border: 1px solid #334155;
     box-shadow: 0 8px 25px rgba(0, 0, 0, 0.3);
+}
+
+body.dark-mode .contact-card {
+    background: #0f172a;
+    border-color: #334155;
+    color: #f1f5f9;
+}
+
+body.dark-mode .contact-card:hover {
+    background: #172033;
+    border-color: #38bdf8;
+    box-shadow: 0 12px 25px rgba(56, 189, 248, 0.12);
+}
+
+body.dark-mode .contact-info span {
+    color: #38bdf8;
+}
+
+body.dark-mode .copy-email-bar {
+    border-top-color: #334155;
+}
+
+body.dark-mode .copy-btn {
+    background: #0f172a;
+    color: #38bdf8;
+    border-color: #334155;
+}
+
+body.dark-mode .copy-btn:hover {
+    background: #38bdf8;
+    color: #0f172a;
 }
 
 body.dark-mode .theme-toggle {
@@ -557,8 +701,13 @@ body.dark-mode footer {
 
     .about-content,
     .project-container,
-    .certificate-container {
+    .certificate-container,
+    .contact-grid {
         grid-template-columns: 1fr;
+    }
+
+    .contact-wrapper {
+        padding: 35px 20px;
     }
 
     .section-title h2 {
