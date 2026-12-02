@@ -692,6 +692,7 @@ header {
     align-items: center;
     justify-content: center;
     color: #ffffff;
+    overflow: hidden;
 }
 
 .contact-icon.linkedin { background: #0a66c2; }
