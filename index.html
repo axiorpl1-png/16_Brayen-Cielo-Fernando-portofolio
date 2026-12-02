@@ -3,7 +3,17 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Portfolio | Brayen Cielo Fernando</title>
+    <title>Portfolio | Brayen Cielo Fernando - X RPL 1 SMK Krian 1 Sidoarjo</title>
+    
+    <!-- SEO & Open Graph (Ketentuan Komponen Lanjutan) -->
+    <meta name="description" content="Website Portofolio Brayen Cielo Fernando, siswa kelas X RPL 1 SMK Krian 1 Sidoarjo. Menampilkan proyek web development, sertifikat online, dan kontak profesional.">
+    <meta property="og:title" content="Portfolio | Brayen Cielo Fernando">
+    <meta property="og:description" content="Portofolio siswa Rekayasa Perangkat Lunak (X RPL 1) SMK Krian 1 Sidoarjo - Web Development & Programming.">
+    <meta property="og:type" content="website">
+    
+    <!-- Favicon SVG -->
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='20' fill='%231677ff'/><text x='50' y='68' font-size='55' font-family='Arial' font-weight='bold' fill='white' text-anchor='middle'>B</text></svg>">
+
     <link rel="stylesheet" href="style.css">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
@@ -11,274 +21,294 @@
 <body>
 
 <header>
-    <nav class="navbar">
-        <h2 class="logo">BRAYEN<span>.</span></h2>
+    <nav class="navbar" aria-label="Navigasi Utama">
+        <a href="#home" class="logo">BRAYEN<span>.</span></a>
 
         <ul class="nav-links" id="navLinks">
-            <li><a href="#home" data-i18n="nav_home">Home</a></li>
-            <li><a href="#about" data-i18n="nav_about">About</a></li>
-            <li><a href="#projects" data-i18n="nav_projects">Projects</a></li>
-            <li><a href="#certificates" data-i18n="nav_certificates">Certificates</a></li>
-            <li><a href="#contact" data-i18n="nav_contact">Contact</a></li>
+            <li><a href="#home" data-i18n="nav_home">Beranda</a></li>
+            <li><a href="#about" data-i18n="nav_about">Tentang Saya</a></li>
+            <li><a href="#projects" data-i18n="nav_projects">Proyek</a></li>
+            <li><a href="#certificates" data-i18n="nav_certificates">Sertifikat</a></li>
+            <li><a href="#contact" data-i18n="nav_contact">Kontak</a></li>
         </ul>
 
         <div class="nav-actions">
-            <!-- Tombol Ganti Bahasa -->
-            <button class="lang-toggle" id="langToggle" aria-label="Ganti bahasa" title="Ubah Bahasa ID/EN">
+            <button type="button" class="lang-toggle" id="langToggle" aria-label="Ganti bahasa ke Inggris" title="Ubah Bahasa ID/EN">
                 🌐 EN
             </button>
-
-            <!-- Tombol Ganti Tema -->
-            <button class="theme-toggle" id="themeToggle" aria-label="Ganti tema" title="Ubah Tema Terang/Gelap">
+            <button type="button" class="theme-toggle" id="themeToggle" aria-label="Ubah tema terang atau gelap" title="Ubah Tema Terang/Gelap">
                 🌙
             </button>
-
-            <!-- Menu Mobile -->
-            <div class="menu" id="menu">☰</div>
+            <button type="button" class="menu" id="menu" aria-label="Buka menu navigasi" aria-expanded="false">☰</button>
         </div>
     </nav>
 </header>
 
-<!-- HOME -->
-<section class="hero" id="home">
-    <div class="hero-content">
-        <p class="welcome" data-i18n="hero_welcome">WELCOME TO MY PORTFOLIO</p>
-        <h1><span data-i18n="hero_greeting">Hallo, Saya</span> <span>Brayen Cielo</span></h1>
-        <h2>I'm a <span class="typing">Student & Web Developer</span></h2>
+<main>
+    <!-- 1. BERANDA (HOME) -->
+    <section class="hero" id="home">
+        <div class="hero-content">
+            <p class="welcome" data-i18n="hero_welcome">SELAMAT DATANG DI PORTOFOLIO SAYA</p>
+            <h1><span data-i18n="hero_greeting">Halo, Saya</span> <span>Brayen Cielo</span></h1>
+            <h2><span data-i18n="hero_role_prefix">Siswa RPL</span> <span class="typing">SMK Krian 1 Sidoarjo</span></h2>
 
-        <p class="description" data-i18n="hero_desc">
-            Saya adalah seorang pelajar yang tertarik dengan dunia teknologi,
-            khususnya programming dan pengembangan website.
-        </p>
-
-        <div class="hero-buttons">
-            <a href="#projects" class="btn" data-i18n="hero_btn_projects">Lihat Proyek</a>
-            <a href="#contact" class="btn-outline" data-i18n="hero_btn_contact">Hubungi Saya</a>
-        </div>
-    </div>
-
-    <div class="hero-image">
-        <div class="image-box">
-            <img src="photos bryan.jpeg" alt="Foto Profil Brayen Cielo">
-        </div>
-    </div>
-</section>
-
-<!-- ABOUT -->
-<section class="about section" id="about">
-    <div class="section-title">
-        <p data-i18n="about_sub">INTRODUCTION</p>
-        <h2 data-i18n="about_title">Tentang Saya</h2>
-    </div>
-
-    <div class="about-content">
-        <div class="about-text">
-            <h3 data-i18n="about_heading">Halo! Saya Brayen Cielo Fernando</h3>
-            <p data-i18n="about_p1">
-                Saya merupakan siswa kelas X RPL 1 yang sedang mempelajari
-                dunia teknologi dan pemrograman. Saya memiliki ketertarikan
-                dalam membuat website, mempelajari bahasa pemrograman,
-                dan mengembangkan kemampuan di bidang teknologi.
+            <p class="description" data-i18n="hero_desc">
+                Saya adalah seorang pelajar kelas X RPL 1 yang tertarik dengan dunia teknologi,
+                khususnya pemrograman dan pengembangan website yang responsif serta ramah pengguna.
             </p>
-            <p data-i18n="about_p2">
-                Saya percaya bahwa belajar dan mencoba hal baru merupakan
-                langkah penting untuk menjadi lebih baik.
-            </p>
-        </div>
 
-        <div class="about-info">
-            <div><strong data-i18n="info_name_label">Nama</strong><span>Brayen Cielo Fernando</span></div>
-            <div><strong data-i18n="info_class_label">Kelas</strong><span>X RPL 1</span></div>
-            <div><strong data-i18n="info_major_label">Jurusan</strong><span data-i18n="info_major_val">Rekayasa Perangkat Lunak</span></div>
-            <div><strong data-i18n="info_status_label">Status</strong><span data-i18n="info_status_val">Pelajar</span></div>
-        </div>
-    </div>
-</section>
-
-<!-- PROJECTS -->
-<section class="projects section" id="projects">
-    <div class="section-title">
-        <p data-i18n="proj_sub">MY WORK</p>
-        <h2 data-i18n="proj_title">Proyek Saya</h2>
-    </div>
-
-    <div class="project-container">
-        <div class="project-card">
-            <div class="project-img">
-                <img src="portfolio-1 - Salin.jpg" alt="Tugas menanam kangkung">
+            <div class="hero-buttons">
+                <a href="#projects" class="btn" data-i18n="hero_btn_projects">Lihat Proyek</a>
+                <a href="#contact" class="btn-outline" data-i18n="hero_btn_contact">Hubungi Saya</a>
             </div>
-            <h3 data-i18n="proj1_title">Tugas Menanam Kangkung</h3>
-            <p data-i18n="proj1_desc">Pada tugas ini, saya melakukan kegiatan menanam tanaman menggunakan pot sederhana yang terbuat dari wadah berlubang. Tanaman ditanam menggunakan media tanah dan dirawat dengan memberikan air secara rutin agar tumbuh dengan baik.</p>
-            <a href="https://www.google.com/search?q=penjelasan+dan+juga+manfaat+dari+tugas+menanam" target="_blank" class="project-link" data-i18n="proj1_link">Pelajari Manfaat →</a>
         </div>
 
-        <div class="project-card">
-            <div class="project-icon">💻</div>
-            <h3 data-i18n="proj2_title">Landing Page</h3>
-            <p data-i18n="proj2_desc">Halaman website modern dengan tampilan sederhana dan menarik.</p>
-            <span>HTML • CSS</span>
-        </div>
-
-        <div class="project-card">
-            <div class="project-img">
-                <img src="portofolio 3.jpeg" alt="Web Development">
+        <div class="hero-image">
+            <div class="image-box">
+                <img src="photos bryan.jpeg" alt="Foto profil Brayen Cielo Fernando mengenakan seragam sekolah biru">
             </div>
-            <h3 data-i18n="proj3_title">Web Development</h3>
-            <p data-i18n="proj3_desc">Mengembangkan website yang modern, responsif, dan interaktif menggunakan HTML, CSS, dan JavaScript. Berfokus pada penulisan kode yang terstruktur, tampilan yang menarik, serta pengalaman pengguna yang nyaman di berbagai perangkat.</p>
-            <span>HTML • CSS • JavaScript</span>
+        </div>
+    </section>
+
+    <!-- 2. TENTANG SAYA (ABOUT) -->
+    <section class="about section" id="about">
+        <div class="section-title">
+            <p data-i18n="about_sub">PERKENALAN</p>
+            <h2 data-i18n="about_title">Tentang Saya</h2>
         </div>
 
-        <div class="project-card">
-            <div class="project-icon">📱</div>
-            <h3 data-i18n="proj4_title">Responsive Website</h3>
-            <p data-i18n="proj4_desc">Website yang dapat digunakan melalui HP maupun komputer.</p>
-            <span>HTML • CSS • JavaScript</span>
-        </div>
-    </div>
-</section>
+        <div class="about-content">
+            <div class="about-text">
+                <h3 data-i18n="about_heading">Halo! Saya Brayen Cielo Fernando</h3>
+                <p data-i18n="about_p1">
+                    Saya merupakan siswa kelas X RPL 1 di SMK Krian 1 Sidoarjo yang sedang mendalami
+                    bidang Rekayasa Perangkat Lunak. Saya memiliki ketertarikan dalam merancang antarmuka
+                    dan membangun website menggunakan HTML, CSS, dan JavaScript.
+                </p>
+                <p data-i18n="about_p2">
+                    Saya percaya bahwa konsistensi belajar, disiplin mencoba hal baru, dan kolaborasi
+                    merupakan kunci untuk berkembang di dunia teknologi.
+                </p>
 
-<!-- CERTIFICATES -->
-<section class="certificates section" id="certificates">
-    <div class="section-title">
-        <p data-i18n="cert_sub">ACHIEVEMENTS</p>
-        <h2 data-i18n="cert_title">Sertifikat Saya</h2>
-    </div>
-
-    <div class="certificate-container">
-        <div class="certificate-card">
-            <div class="cert-img">
-                <img src="sertifikat 1.jpg" alt="Sertifikat Kejurkab Voli">
+                <!-- Keahlian Utama -->
+                <div class="skills-box">
+                    <h4 data-i18n="skills_title">Keahlian & Teknologi:</h4>
+                    <div class="skills-list">
+                        <span class="skill-tag">HTML5 Semantik</span>
+                        <span class="skill-tag">CSS3 (Flexbox & Grid)</span>
+                        <span class="skill-tag">JavaScript Dasar</span>
+                        <span class="skill-tag">Responsive Web Design</span>
+                        <span class="skill-tag">Git & GitHub</span>
+                        <span class="skill-tag">UI Design (Figma)</span>
+                    </div>
+                </div>
             </div>
-            <h3 data-i18n="cert1_title">Juara 1 Kejurkab Voli</h3>
-            <p data-i18n="cert1_desc">Piagam penghargaan Juara 1 Putra Kejuaraan Bola Voli antar kabupaten (PBVSI Kabupaten Mojokerto).</p>
-        </div>
 
-        <div class="certificate-card">
-            <div class="cert-img">
-                <img src="sertifikat 2.jpg" alt="Sertifikat Class Meeting">
+            <div class="about-info">
+                <div><strong data-i18n="info_name_label">Nama</strong><span>Brayen Cielo Fernando</span></div>
+                <div><strong data-i18n="info_school_label">Sekolah</strong><span>SMK Krian 1 Sidoarjo</span></div>
+                <div><strong data-i18n="info_class_label">Kelas</strong><span>X RPL 1</span></div>
+                <div><strong data-i18n="info_major_label">Jurusan</strong><span data-i18n="info_major_val">Rekayasa Perangkat Lunak</span></div>
             </div>
-            <h3 data-i18n="cert2_title">Juara 1 Class Meeting</h3>
-            <p data-i18n="cert2_desc">Sertifikat penghargaan Juara 1 lomba voli dalam kegiatan class meeting SMP Negeri 2 Krian.</p>
+        </div>
+    </section>
+
+    <!-- 3. PROYEK (PROJECTS DENGAN FILTER INTERAKTIF) -->
+    <section class="projects section" id="projects">
+        <div class="section-title">
+            <p data-i18n="proj_sub">KARYA SAYA</p>
+            <h2 data-i18n="proj_title">Proyek Saya</h2>
         </div>
 
-        <div class="certificate-card">
-            <div class="cert-img">
-                <img src="sertifikat html.jpg" alt="Sertifikat Sololearn HTML">
+        <!-- Filter Kategori Proyek (Komponen Wajib) -->
+        <div class="filter-buttons" role="group" aria-label="Filter kategori proyek">
+            <button type="button" class="filter-btn active" data-filter="all" data-i18n="filter_all">Semua Proyek</button>
+            <button type="button" class="filter-btn" data-filter="web" data-i18n="filter_web">Web Development</button>
+            <button type="button" class="filter-btn" data-filter="design" data-i18n="filter_design">UI / Desain</button>
+            <button type="button" class="filter-btn" data-filter="other" data-i18n="filter_other">Proyek Sekolah</button>
+        </div>
+
+        <div class="project-container" id="projectContainer">
+            <article class="project-card" data-category="other">
+                <div class="project-img">
+                    <img src="portfolio-1 - Salin.jpg" alt="Dokumentasi proyek menanam tanaman kangkung dalam wadah pot sederhana">
+                </div>
+                <span class="badge-cat" data-i18n="cat_other">Proyek Sekolah</span>
+                <h3 data-i18n="proj1_title">Tugas Menanam Kangkung</h3>
+                <p data-i18n="proj1_desc">Pada tugas ini, saya melakukan kegiatan menanam tanaman menggunakan pot sederhana yang terbuat dari wadah berlubang. Tanaman ditanam menggunakan media tanah dan dirawat dengan memberikan air secara rutin agar tumbuh dengan baik.</p>
+                <a href="https://www.google.com/search?q=penjelasan+dan+juga+manfaat+dari+tugas+menanam" target="_blank" rel="noopener noreferrer" class="project-link" data-i18n="proj1_link">Pelajari Manfaat →</a>
+            </article>
+
+            <article class="project-card" data-category="web">
+                <div class="project-icon" aria-hidden="true">💻</div>
+                <span class="badge-cat">Web Development</span>
+                <h3 data-i18n="proj2_title">Landing Page Modern</h3>
+                <p data-i18n="proj2_desc">Halaman website modern dengan tata letak bersih, tipografi rapi, dan struktur HTML semantik yang mudah dibaca.</p>
+                <span class="tech-stack">HTML • CSS</span>
+            </article>
+
+            <article class="project-card" data-category="web">
+                <div class="project-img">
+                    <img src="portofolio 3.jpeg" alt="Tangkapan layar kode HTML, CSS, dan JavaScript untuk pengembangan website portofolio">
+                </div>
+                <span class="badge-cat">Web Development</span>
+                <h3 data-i18n="proj3_title">Web Development Portofolio</h3>
+                <p data-i18n="proj3_desc">Mengembangkan website yang modern, responsif, dan interaktif menggunakan HTML, CSS, dan JavaScript. Berfokus pada penulisan kode yang terstruktur, tampilan yang menarik, serta pengalaman pengguna yang nyaman di berbagai perangkat.</p>
+                <span class="tech-stack">HTML • CSS • JavaScript</span>
+            </article>
+
+            <article class="project-card" data-category="design">
+                <div class="project-icon" aria-hidden="true">📱</div>
+                <span class="badge-cat">UI / Responsive</span>
+                <h3 data-i18n="proj4_title">Responsive Website & UI</h3>
+                <p data-i18n="proj4_desc">Perancangan tampilan website yang menyesuaikan ukuran layar dari ponsel 360px hingga layar komputer 1440px.</p>
+                <span class="tech-stack">Figma • Flexbox • CSS Grid</span>
+            </article>
+        </div>
+    </section>
+
+    <!-- 4. SERTIFIKAT DAN PENCAPAIAN (DENGAN PENYELENGGARA, TANGGAL & TAUTAN VERIFIKASI) -->
+    <section class="certificates section" id="certificates">
+        <div class="section-title">
+            <p data-i18n="cert_sub">PENCAPAIAN & KREDENSIAL</p>
+            <h2 data-i18n="cert_title">Sertifikat & Pencapaian</h2>
+        </div>
+
+        <div class="certificate-container">
+            <!-- Sertifikat Online 1 -->
+            <article class="certificate-card">
+                <div class="cert-img">
+                    <img src="sertifikat html.jpg" alt="Sertifikat kelulusan kursus Introduction to HTML dari Sololearn">
+                </div>
+                <div class="cert-meta">
+                    <span class="cert-issuer">Sololearn</span>
+                    <span class="cert-date">2026</span>
+                </div>
+                <h3>Introduction to HTML</h3>
+                <p data-i18n="cert3_desc">Sertifikat kelulusan kursus pemahaman teori dan praktik dasar HTML dari Sololearn.</p>
+                <a href="https://www.sololearn.com/certificates" target="_blank" rel="noopener noreferrer" class="verify-link" data-i18n="verify_btn">🔗 Verifikasi Kredensial</a>
+            </article>
+
+            <!-- Sertifikat Online 2 -->
+            <article class="certificate-card">
+                <div class="cert-img">
+                    <img src="sertifikat css.jpg" alt="Sertifikat kelulusan kursus Introduction to CSS dari Sololearn">
+                </div>
+                <div class="cert-meta">
+                    <span class="cert-issuer">Sololearn</span>
+                    <span class="cert-date">2026</span>
+                </div>
+                <h3>Introduction to CSS</h3>
+                <p data-i18n="cert4_desc">Sertifikat kelulusan kursus pemahaman teori dan praktik styling CSS dari Sololearn.</p>
+                <a href="https://www.sololearn.com/certificates" target="_blank" rel="noopener noreferrer" class="verify-link" data-i18n="verify_btn">🔗 Verifikasi Kredensial</a>
+            </article>
+
+            <!-- Sertifikat Online 3 -->
+            <article class="certificate-card">
+                <div class="cert-img">
+                    <img src="sertifikat js.jpg" alt="Sertifikat kelulusan kursus Introduction to JavaScript dari Sololearn">
+                </div>
+                <div class="cert-meta">
+                    <span class="cert-issuer">Sololearn</span>
+                    <span class="cert-date">2026</span>
+                </div>
+                <h3>Introduction to JavaScript</h3>
+                <p data-i18n="cert5_desc">Sertifikat kelulusan kursus pemahaman dasar pemrograman JavaScript dari Sololearn.</p>
+                <a href="https://www.sololearn.com/certificates" target="_blank" rel="noopener noreferrer" class="verify-link" data-i18n="verify_btn">🔗 Verifikasi Kredensial</a>
+            </article>
+
+            <!-- Pencapaian Non-Akademik 1 -->
+            <article class="certificate-card">
+                <div class="cert-img">
+                    <img src="sertifikat 1.jpg" alt="Piagam penghargaan Juara 1 Kejurkab Bola Voli PBVSI Kabupaten Mojokerto">
+                </div>
+                <div class="cert-meta">
+                    <span class="cert-issuer">PBVSI Kab. Mojokerto</span>
+                    <span class="cert-date">Kejurkab</span>
+                </div>
+                <h3 data-i18n="cert1_title">Juara 1 Kejurkab Voli</h3>
+                <p data-i18n="cert1_desc">Piagam penghargaan Juara 1 Putra Kejuaraan Bola Voli antar kabupaten (PBVSI Kabupaten Mojokerto).</p>
+            </article>
+
+            <!-- Pencapaian Non-Akademik 2 -->
+            <article class="certificate-card">
+                <div class="cert-img">
+                    <img src="sertifikat 2.jpg" alt="Sertifikat Juara 1 lomba voli class meeting SMP Negeri 2 Krian">
+                </div>
+                <div class="cert-meta">
+                    <span class="cert-issuer">SMP Negeri 2 Krian</span>
+                    <span class="cert-date">Class Meeting</span>
+                </div>
+                <h3 data-i18n="cert2_title">Juara 1 Class Meeting</h3>
+                <p data-i18n="cert2_desc">Sertifikat penghargaan Juara 1 lomba voli dalam kegiatan class meeting SMP Negeri 2 Krian.</p>
+            </article>
+        </div>
+    </section>
+
+    <!-- 5. KONTAK (FORMULIR TERVALIDASI + LINKEDIN & SOSMED) -->
+    <section class="contact section" id="contact">
+        <div class="section-title">
+            <p data-i18n="contact_sub">HUBUNGI SAYA</p>
+            <h2 data-i18n="contact_title">Kontak & Kolaborasi</h2>
+        </div>
+
+        <div class="contact-layout">
+            <!-- Kolom Kiri: Formulir Kontak dengan Validasi Sisi Klien (Komponen Wajib) -->
+            <div class="contact-form-box">
+                <h3 data-i18n="form_title">Kirim Pesan Langsung</h3>
+                <p class="form-subtitle" data-i18n="form_subtitle">Isi formulir di bawah ini untuk diskusi proyek atau pertanyaan.</p>
+
+                <form id="contactForm" novalidate>
+                    <div class="form-group">
+                        <label for="senderName" data-i18n="label_name">Nama Lengkap *</label>
+                        <input type="text" id="senderName" name="senderName" placeholder="Masukkan nama kamu" required>
+                        <small class="error-msg" id="nameError"></small>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="senderEmail" data-i18n="label_email">Alamat Email *</label>
+                        <input type="email" id="senderEmail" name="senderEmail" placeholder="contoh@email.com" required>
+                        <small class="error-msg" id="emailError"></small>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="senderMessage" data-i18n="label_message">Pesan *</label>
+                        <textarea id="senderMessage" name="senderMessage" rows="4" placeholder="Tulis pesan kamu minimal 10 karakter..." required></textarea>
+                        <small class="error-msg" id="messageError"></small>
+                    </div>
+
+                    <button type="submit" class="btn submit-btn" data-i18n="btn_submit">Kirim Pesan</button>
+                    <div id="formFeedback" class="form-feedback" role="status" aria-live="polite"></div>
+                </form>
             </div>
-            <h3>Introduction to HTML</h3>
-            <p data-i18n="cert3_desc">Sertifikat kelulusan kursus pemahaman teori dan praktik dasar HTML dari Sololearn.</p>
-        </div>
 
-        <div class="certificate-card">
-            <div class="cert-img">
-                <img src="sertifikat css.jpg" alt="Sertifikat Sololearn CSS">
-            </div>
-            <h3>Introduction to CSS</h3>
-            <p data-i18n="cert4_desc">Sertifikat kelulusan kursus pemahaman teori dan praktik styling CSS dari Sololearn.</p>
-        </div>
-
-        <div class="certificate-card">
-            <div class="cert-img">
-                <img src="sertifikat js.jpg" alt="Sertifikat Sololearn JavaScript">
-            </div>
-            <h3>Introduction to JavaScript</h3>
-            <p data-i18n="cert5_desc">Sertifikat kelulusan kursus pemahaman dasar pemrograman JavaScript dari Sololearn.</p>
-        </div>
-    </div>
-</section>
-
-<!-- CONTACT -->
-<section class="contact section" id="contact">
-    <div class="section-title">
-        <p data-i18n="contact_sub">GET IN TOUCH</p>
-        <h2 data-i18n="contact_title">Hubungi Saya</h2>
-    </div>
-
-    <div class="contact-wrapper">
-        <div class="contact-header">
-            <h3 data-i18n="contact_heading">Mari Terhubung & Berkolaborasi!</h3>
-            <p data-i18n="contact_desc">
-                Tertarik berdiskusi seputar pengembangan website, proyek sekolah, atau sekadar menyapa? 
-                Pilih saluran di bawah ini yang paling nyaman buat kamu.
-            </p>
-        </div>
-
-        <div class="contact-grid">
-            <!-- Kartu GitHub -->
-            <a href="https://github.com/axiorpl1-png" target="_blank" rel="noopener noreferrer" class="contact-card">
-                <div class="contact-icon github">
-                    <svg viewBox="0 0 24 24" width="24" height="24" fill="currentColor">
-                        <path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z"/>
-                    </svg>
+            <!-- Kolom Kanan: Tautan Profesional (LinkedIn, GitHub, TikTok, Instagram, Email) -->
+            <div class="contact-wrapper">
+                <div class="contact-header">
+                    <h3 data-i18n="contact_heading">Mari Terhubung!</h3>
+                    <p data-i18n="contact_desc">
+                        Terhubung dengan saya melalui profil profesional LinkedIn, repositori GitHub, atau media sosial di bawah ini.
+                    </p>
                 </div>
-                <div class="contact-info">
-                    <h4>GitHub</h4>
-                    <span>@axiorpl1-png</span>
-                    <small data-i18n="card_github_desc">Lihat kode & repositori proyek</small>
-                </div>
-                <span class="arrow">↗</span>
-            </a>
 
-            <!-- Kartu TikTok -->
-            <a href="https://www.tiktok.com/@bryannmnzz?_r=1&_t=ZS-9BsqYhQtecg" target="_blank" rel="noopener noreferrer" class="contact-card">
-                <div class="contact-icon tiktok">
-                    <svg viewBox="0 0 24 24" width="24" height="24" fill="currentColor">
-                        <path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-5.2 1.74 2.89 2.89 0 0 1 2.31-4.64 2.93 2.93 0 0 1 .88.13V9.4a6.84 6.84 0 0 0-1-.05A6.33 6.33 0 0 0 5 20.1a6.34 6.34 0 0 0 10.86-4.43v-7a8.16 8.16 0 0 0 4.77 1.52v-3.4a4.85 4.85 0 0 1-1-.1z"/>
-                    </svg>
-                </div>
-                <div class="contact-info">
-                    <h4>TikTok</h4>
-                    <span>@bryannmnzz</span>
-                    <small data-i18n="card_tiktok_desc">Tonton video & aktivitas harian</small>
-                </div>
-                <span class="arrow">↗</span>
-            </a>
+                <div class="contact-grid">
+                    <!-- Kartu LinkedIn (Wajib sesuai Ketentuan) -->
+                    <a href="https://www.linkedin.com/" target="_blank" rel="noopener noreferrer" class="contact-card">
+                        <div class="contact-icon linkedin" aria-hidden="true">
+                            <svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor">
+                                <path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z"/>
+                            </svg>
+                        </div>
+                        <div class="contact-info">
+                            <h4>LinkedIn</h4>
+                            <span>Brayen Cielo Fernando</span>
+                            <small data-i18n="card_linkedin_desc">Profil profesional & sertifikasi</small>
+                        </div>
+                        <span class="arrow" aria-hidden="true">↗</span>
+                    </a>
 
-            <!-- Kartu Instagram -->
-            <a href="https://instagram.com/username_ig_kamu" target="_blank" rel="noopener noreferrer" class="contact-card">
-                <div class="contact-icon instagram">
-                    <svg viewBox="0 0 24 24" width="24" height="24" fill="currentColor">
-                        <path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/>
-                    </svg>
-                </div>
-                <div class="contact-info">
-                    <h4>Instagram</h4>
-                    <span>@username_ig_kamu</span>
-                    <small data-i18n="card_ig_desc">DM untuk obrolan santai</small>
-                </div>
-                <span class="arrow">↗</span>
-            </a>
-
-            <!-- Kartu Email -->
-            <a href="mailto:brayencielo@gmail.com" class="contact-card">
-                <div class="contact-icon email">
-                    <svg viewBox="0 0 24 24" width="24" height="24" fill="currentColor">
-                        <path d="M20 4H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z"/>
-                    </svg>
-                </div>
-                <div class="contact-info">
-                    <h4>Email</h4>
-                    <span id="emailText">brayencielo@gmail.com</span>
-                    <small data-i18n="card_email_desc">Kirim pesan langsung via email</small>
-                </div>
-                <span class="arrow">↗</span>
-            </a>
-        </div>
-
-        <!-- Tombol Cepat Salin Email -->
-        <div class="copy-email-bar">
-            <span data-i18n="copy_label">Atau salin alamat email saya:</span>
-            <button type="button" id="copyEmailBtn" class="copy-btn" data-i18n="copy_btn">
-                📋 Salin Email
-            </button>
-        </div>
-    </div>
-</section>
-
-<footer>
-    <p>© 2026 Brayen Cielo Fernando. All Rights Reserved.</p>
-</footer>
-
-<script src="script.js"></script>
-</body>
-</html>
+                    <!-- Kartu GitHub -->
+                    <a href="https://github.com/axiorpl1-png" target="_blank" rel="noopener noreferrer" class="contact-card">
+                        <div class="contact-icon github" aria-hidden="true">
+                            <svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor">
+                                <path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66
